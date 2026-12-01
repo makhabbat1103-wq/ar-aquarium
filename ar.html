@@ -1,0 +1,33 @@
+<!doctype html><html lang="kk"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#061629"><title>AR Aquarium · Live AR</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+<script src="js/aquarium.js"></script><script src="js/fish.js"></script><script src="js/feeding.js"></script><script defer src="js/app.js"></script>
+</head><body class="experience-body" data-mode="ar">
+<a-scene id="experience" embedded mindar-image="imageTargetSrc: marker/targets.mind; autoStart: false; uiLoading: no; uiScanning: no; uiError: no; maxTrack: 1;" renderer="colorManagement: true; antialias: true; alpha: true; physicallyCorrectLights: false;" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false" loading-screen="enabled: false">
+ <a-assets timeout="18000"><a-asset-item id="tank-model" src="models/aquarium.glb"></a-asset-item><a-asset-item id="clown-model" src="models/clownfish.glb"></a-asset-item><a-asset-item id="tang-model" src="models/blue-tang.glb"></a-asset-item><a-asset-item id="angel-model" src="models/angelfish.glb"></a-asset-item></a-assets>
+ <a-camera position="0 0 0" look-controls="enabled: false" cursor="rayOrigin: mouse" raycaster="objects: .clickable"></a-camera>
+ <a-entity light="type: ambient; intensity: .95; color: #c5e8ff"></a-entity>
+ <a-entity id="tracked-target" mindar-image-target="targetIndex: 0">
+  <a-entity id="aquarium-root" rotation="90 0 0" position="0 0 .055" scale=".98 .98 .98" aquarium-world>
+   <a-entity gltf-model="#tank-model"></a-entity>
+   <a-entity id="fish-clown" gltf-model="#clown-model" fish-swim="species: clown; speed: .15" position="-.29 .29 -.12" scale=".76 .76 .76"></a-entity>
+   <a-entity id="fish-tang" gltf-model="#tang-model" fish-swim="species: tang; speed: .19" position=".23 .33 .11" scale=".83 .83 .83"></a-entity>
+   <a-entity id="fish-angel" gltf-model="#angel-model" fish-swim="species: angel; speed: .1" position="0 .36 -.1" scale=".75 .75 .75"></a-entity>
+   <a-light id="tank-light" type="point" intensity="1.15" color="#91e4fc" position="-.25 .9 .4" distance="3"></a-light>
+  </a-entity>
+ </a-entity>
+</a-scene>
+<div id="ui" class="overlay-ui" hidden>
+ <header class="exp-top"><a href="index.html" class="exp-brand"><span class="brand-icon">◈</span> AR AQUARIUM</a><span class="exp-state" id="trackingStatus"><span class="live-dot"></span> Маркер ізделуде</span></header>
+ <div class="scan-hint" id="scanHint"><span class="scan-crosshair">⌗</span> Камераны маркерге бағыттаңыз</div>
+ <div class="exp-floating"><button class="circle-btn" id="zoomOut" aria-label="Кішірейту">−</button><span id="scaleReadout">100%</span><button class="circle-btn" id="zoomIn" aria-label="Үлкейту">+</button><button class="circle-btn" id="resetBtn" aria-label="Қалпына келтіру">↺</button></div>
+ <div class="exp-bottom"><div class="species-line"><span>БАЛЫҚТАР</span><div class="species-buttons"><button data-fish="clown">Клоун</button><button data-fish="tang">Хирург</button><button data-fish="angel">Скалярия</button></div></div><div class="control-grid"><button id="feedBtn" class="action-btn action-primary"><span>✦</span><strong>Қоректендіру</strong></button><button id="themeBtn" class="action-btn"><span>✿</span><strong>Безендіру</strong></button><button id="lightBtn" class="action-btn"><span>☼</span><strong>Жарық</strong></button><button id="helpBtn" class="action-btn"><span>ⓘ</span><strong>Нұсқаулық</strong></button></div></div>
+</div>
+<div id="startOverlay" class="start-overlay"><div class="launch-card"><span class="eyebrow">LIVE IMAGE TRACKING</span><div class="launch-icon">◈</div><h1>AR әлеміне қош келдіңіз!</h1><p>Маркерді үстелге қойып, камераңызды оған бағыттаңыз. Алдымен камераға рұқсат беріңіз.</p><button id="startBtn" class="button-primary" type="button">Камераны қосу ↗</button><p id="startError" class="error-text" role="alert" hidden></p><a href="marker/marker.pdf" class="marker-download" target="_blank">Маркерді PDF түрінде ашу ↗</a><a href="demo.html" class="marker-download">Камерасыз 3D демо ↗</a></div></div>
+<div id="infoDialog" class="dialog-scrim" hidden><div class="info-card" role="dialog" aria-modal="true" aria-labelledby="fishTitle"><button id="closeInfo" class="dialog-close" aria-label="Жабу">✕</button><div id="fishBadge" class="info-fish-graphic">🐠</div><span class="eyebrow">ТЕҢІЗ ТІРШІЛІГІ</span><h2 id="fishTitle"></h2><p id="fishDescription"></p><div class="fact-block"><strong>Қызықты дерек</strong><span id="fishFact"></span></div></div></div>
+<div id="helpDialog" class="dialog-scrim" hidden><div class="info-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><button id="closeHelp" class="dialog-close" aria-label="Жабу">✕</button><span class="eyebrow">НҰСҚАУЛЫҚ</span><h2 id="helpTitle">Қалай пайдалану керек?</h2><ol><li>Маркерді басып шығарып, үстелге қойыңыз.</li><li>iPhone камерасын маркерге бағыттаңыз.</li><li>Балықтарды таңдап, мәліметтерін оқыңыз.</li><li>Қоректендіріп, декорацияны және жарықты өзгертіңіз.</li><li>Маркер кадрдан жоғалса, қайта бағыттаңыз.</li></ol><a href="marker/marker.pdf" target="_blank" class="marker-download">Маркерді ашу ↗</a></div></div>
+<div id="toast" class="toast" aria-live="polite"></div>
+</body></html>
