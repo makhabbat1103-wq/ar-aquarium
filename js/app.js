@@ -1,4 +1,4 @@
-/* AR Aquarium app controller: mobile-first Kazakh interface + image-tracking state. */
+/* AR Aquarium app controller: mobile-first Kazakh interface + world-tracking state. */
 (function(){
  'use strict';
  const byId=(id)=>document.getElementById(id);
@@ -13,12 +13,12 @@
  function toast(s){const el=byId('toast');if(!el)return;el.textContent=s;el.classList.add('visible');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.classList.remove('visible'),2800);}
  const world=()=>byId('aquarium-root')?.components['aquarium-world'];
  const canAct=()=>{
-  if(mode==='ar'&&!runtime.tracked){toast('Алдымен маркерді камераға көрсетіңіз');return false;}return true;
+  if(mode==='ar'&&!runtime.tracked){toast('Алдымен аквариумды орналастырыңыз');return false;}return true;
  };
  function changeScale(delta,reset=false){
    if(!canAct())return;
    runtime.scale=reset?1:Math.max(.7,Math.min(1.45,Math.round((runtime.scale+delta)*100)/100));
-   const base=mode==='ar'?.98:1.25;
+   const base=mode==='ar'?.45:1.25;
    byId('aquarium-root')?.object3D.scale.setScalar(runtime.scale*base);
    byId('scaleReadout').textContent=Math.round(runtime.scale*100)+'%';
  }
@@ -44,11 +44,34 @@
    for(const el of document.querySelectorAll('[fish-swim]'))el.components['fish-swim']?.setSelected(false);
    runtime.selected=null;window.AquariumFood?.clear();toast('Бастапқы баптаулар қалпына келді');
  }
- function showTracking(on){
-   runtime.tracked=on;
-   const status=byId('trackingStatus');const hint=byId('scanHint');
-   if(status){status.innerHTML=on?'<span class="live-dot"></span> МАРКЕР ТАБЫЛДЫ':'<span class="live-dot searching"></span> Маркер ізделуде';status.classList.toggle('found',on);}
-   if(hint)hint.hidden=on;
+ let ready=false, normal=false, placed=false, starting=false, timer;
+ function updateTracking(){
+   runtime.tracked=ready&&normal&&placed;
+   const status=byId('trackingStatus'),hint=byId('scanHint'),anchor=byId('tracked-target');
+   const label=runtime.tracked?'AR БЕЛСЕНДІ':normal?'Бетке бағыттаңыз':'Кеңістік ізделуде';
+   status.textContent=label;status.classList.toggle('found',runtime.tracked);
+   hint.hidden=runtime.tracked;hint.textContent=normal?'Бетті экран ортасына келтіріп, орналастыруды басыңыз':'Телефонды баяу қозғалтыңыз, жарықты тексеріңіз';
+   anchor.object3D.visible=runtime.tracked;
+   byId('placeBtn').hidden=placed;byId('placeBtn').disabled=!(ready&&normal);
+   byId('moveBtn').hidden=!placed;
+ }
+ function place(){
+   if(!ready||!normal)return;
+   const scene=byId('experience'),T=AFRAME.THREE,cam=scene.camera;
+   if(!cam)return;
+   cam.updateMatrixWorld(true);
+   // Cast the central camera ray against the SLAM ground plane (Y=0).
+   // If a nearby tracked feature exists, use it for tabletop placement.
+   const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(0,0),cam);
+   const pos=new T.Vector3();let hit=null;
+   try {const hits=window.XR8.XrController.hitTest(.5,.5,['FEATURE_POINT']);
+     hit=hits.find(h=>h.position&&Number.isFinite(h.position.x)&&Number.isFinite(h.position.y)&&Number.isFinite(h.position.z));
+   } catch(e){console.warn('Feature hit unavailable',e);}
+   if(hit)pos.set(hit.position.x,hit.position.y,hit.position.z);
+   else if(!ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),0),pos)||pos.distanceTo(ray.ray.origin)>6){toast('Камераны төмен қарай бағыттап, қайта көріңіз');return;}
+   const anchor=byId('tracked-target');anchor.object3D.position.copy(pos);
+   const eye=cam.getWorldPosition(new T.Vector3());anchor.object3D.rotation.set(0,Math.atan2(eye.x-pos.x,eye.z-pos.z),0);
+   placed=true;updateTracking();toast('Аквариум орналастырылды');
  }
  function setError(message){
    const b=byId('startBtn'),error=byId('startError');
@@ -56,32 +79,21 @@
    if(error){error.hidden=false;error.textContent=message;}
    if(byId('startOverlay'))byId('startOverlay').hidden=false;
  }
- async function beginAR(){
-   const b=byId('startBtn'), error=byId('startError'),overlay=byId('startOverlay');
-   error.hidden=true;
-   if(!window.isSecureContext || !navigator.mediaDevices?.getUserMedia){
-     setError('Камера үшін HTTPS қажет. Сайтты HTTPS арқылы ашып, Safari камерасына рұқсат беріңіз.');return;
-   }
-   if(!window.AFRAME){setError('AR кітапханасы жүктелмеді. Интернетті тексеріп, бетті жаңартыңыз.');return;}
-   b.disabled=true;b.textContent='AR іске қосылуда…';
-   try {
-     const scene=byId('experience');
-     if(!scene?.hasLoaded){
-       // Wait for A-Frame to complete its initial component setup.
-       await Promise.race([new Promise(resolve=>scene.addEventListener('loaded',resolve,{once:true})),new Promise((_,reject)=>setTimeout(()=>reject(Error('load timeout')),20000))]);
-     }
-     const system=scene.systems['mindar-image-system'];
-     if(!system)throw Error('MindAR жүйесі табылмады');
-     await system.start();
-     overlay.hidden=true;byId('ui').hidden=false;if(!runtime.tracked)showTracking(false);
-   }catch(e){
-     console.error('AR startup:',e);
-     const n=e?.name||'';
-     const s=(n==='NotAllowedError'||n==='PermissionDeniedError')
-       ? 'Камераға рұқсат берілмеді. Safari → Сайт параметрлері → Камера → Рұқсат ету.'
-       : 'AR іске қосылмады. Интернет пен камераны, HTTPS сілтемесін тексеріңіз. '+(e?.message||'');
-     setError(s);
-   }
+ function beginAR(){
+   if(starting)return;
+   const b=byId('startBtn'),scene=byId('experience');
+   byId('startError').hidden=true;
+   if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){setError('Камера үшін HTTPS қажет. Safari арқылы ашыңыз.');return;}
+   if(!window.AFRAME||!window.XR8||!AFRAME.components.xrweb){setError('AR кітапханасы әлі жүктелмеді. Интернетті тексеріп, қайта көріңіз.');return;}
+   if(!scene.hasLoaded){setError('3D модельдер жүктелуде. Қайта көріңіз.');return;}
+   starting=true;b.disabled=true;b.textContent='AR іске қосылуда…';
+   try {scene.setAttribute('xrweb','');timer=setTimeout(()=>failAR('AR іске қосылмады. Камера мен интернетті тексеріңіз.'),45000);}
+   catch(e){failAR(String(e));}
+ }
+ function failAR(message){
+   clearTimeout(timer);starting=false;ready=false;normal=false;placed=false;
+   try {byId('experience').removeAttribute('xrweb');window.XR8?.stop();}catch(e){console.warn(e);}
+   byId('ui').hidden=true;updateTracking();setError(message);
  }
  function wire(){
    byId('zoomIn')?.addEventListener('click',()=>changeScale(.1));
@@ -112,10 +124,14 @@
    document.addEventListener('keydown',e=>{if(e.key==='Escape'){byId('infoDialog').hidden=true;byId('helpDialog').hidden=true;}});
    if(mode==='ar'){
      byId('startBtn')?.addEventListener('click',beginAR);
-     const anchor=byId('tracked-target');
-     anchor?.addEventListener('targetFound',()=>showTracking(true));
-     anchor?.addEventListener('targetLost',()=>showTracking(false));
-     byId('experience')?.addEventListener('arError',()=>setError('AR бақылау қатесі. Камераны тексеріп, қайта көріңіз.'));
+     const scene=byId('experience');
+     scene.addEventListener('realityready',()=>{clearTimeout(timer);ready=true;starting=false;byId('startOverlay').hidden=true;byId('ui').hidden=false;updateTracking();});
+     scene.addEventListener('xrtrackingstatus',e=>{normal=e.detail?.status==='NORMAL';updateTracking();});
+     scene.addEventListener('realityerror',()=>failAR('Камера немесе AR жүйесі іске қосылмады. Safari рұқсаттарын тексеріңіз.'));
+     byId('placeBtn').addEventListener('click',place);
+     byId('moveBtn').addEventListener('click',()=>{placed=false;updateTracking();});
+     window.addEventListener('pagehide',()=>{try{window.XR8?.stop();}catch(e){}});
+
    }
    document.querySelectorAll('a-asset-item').forEach(a=>a.addEventListener('error',()=>toast('3D модель жүктелмеді: '+a.id)));
  }
