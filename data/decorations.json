@@ -1,0 +1,37 @@
+{
+  "maxItems": 60,
+  "maxItemsLow": 36,
+  "categories": [
+    { "id": "corals", "kk": "Маржандар", "icon": "coral" },
+    { "id": "reefs", "kk": "Рифтер", "icon": "reef" },
+    { "id": "rocks", "kk": "Жартастар", "icon": "rock" },
+    { "id": "shells", "kk": "Бақалшақтар", "icon": "shell" },
+    { "id": "starfish", "kk": "Теңіз жұлдыздары", "icon": "star" },
+    { "id": "plants", "kk": "Балдырлар", "icon": "plant" },
+    { "id": "anemones", "kk": "Актиниялар", "icon": "anemone" },
+    { "id": "arches", "kk": "Су асты аркалары", "icon": "arch" },
+    { "id": "caves", "kk": "Үңгірлер", "icon": "cave" },
+    { "id": "stones", "kk": "Сәндік тастар", "icon": "stones" }
+  ],
+  "types": {
+    "coral_branching": { "kk": "Бұтақты маржан", "category": "corals", "model": "assets/models/corals/coral_branching.glb", "scale": 1.0, "palette": ["#ff8f6b", "#ff6fa8", "#a77bff", "#5fd6d0", "#f6e2b8"], "collider": "sphere", "home": "coral" },
+    "coral_brain": { "kk": "Ми тәрізді маржан", "category": "corals", "model": "assets/models/corals/coral_brain.glb", "scale": 1.0, "palette": ["#9ed36a", "#e8c46a", "#ff9a7a", "#7fd0ff", "#d69bff"], "collider": "sphere", "home": "coral" },
+    "coral_fan": { "kk": "Желпуіш маржан", "category": "corals", "model": "assets/models/corals/coral_fan.glb", "scale": 1.0, "palette": ["#c45cff", "#ff5a6e", "#ffb347", "#ff7ac8", "#ffd84a"], "collider": "flat", "home": "coral" },
+    "coral_plate": { "kk": "Тақта маржан", "category": "corals", "model": "assets/models/corals/coral_plate.glb", "scale": 1.0, "palette": ["#5fd0c0", "#9b7bff", "#7dd36a", "#ff9f80", "#e9e1c5"], "collider": "sphere", "home": "coral" },
+    "coral_soft": { "kk": "Жұмсақ маржан", "category": "corals", "model": "assets/models/corals/coral_soft.glb", "scale": 1.0, "palette": ["#f6dcc0", "#ffb0d0", "#c8a8ff", "#a8f0d8", "#ffd9a0"], "collider": "sphere", "home": "coral" },
+    "coral_tube": { "kk": "Түтікті маржан", "category": "corals", "model": "assets/models/corals/coral_tube.glb", "scale": 1.0, "palette": ["#ff9a2a", "#ffcf3a", "#ff5a3a", "#6fe0ff"], "collider": "sphere", "home": "coral" },
+    "rock_ledge": { "kk": "Риф сөресі", "category": "reefs", "model": "assets/models/rocks/rock_ledge.glb", "scale": 1.0, "palette": ["#ffffff", "#e8ddd0", "#d0d8e0", "#c9bfb6"], "collider": "sphere", "rock": true },
+    "sponge": { "kk": "Теңіз губкасы", "category": "reefs", "model": "assets/models/corals/sponge.glb", "scale": 1.0, "palette": ["#ffd04a", "#ff7a3a", "#b07aff", "#ff5a8a"], "collider": "column", "home": "coral" },
+    "rock_boulder": { "kk": "Риф тасы", "category": "rocks", "model": "assets/models/rocks/rock_boulder.glb", "scale": 1.0, "palette": ["#ffffff", "#e8ddd0", "#d0d8e0", "#bfb2a6"], "collider": "sphere", "rock": true },
+    "rock_pillar": { "kk": "Биік жартас", "category": "rocks", "model": "assets/models/rocks/rock_pillar.glb", "scale": 1.0, "palette": ["#ffffff", "#e8ddd0", "#d0d8e0", "#bfb2a6"], "collider": "column", "rock": true },
+    "shell_scallop": { "kk": "Тарақ бақалшақ", "category": "shells", "model": "assets/models/reefs/shell_scallop.glb", "scale": 1.0, "palette": ["#ffe6d0", "#ffc8b0", "#f6f0e6", "#ffd0e0"], "collider": "none" },
+    "shell_conch": { "kk": "Бұрама бақалшақ", "category": "shells", "model": "assets/models/reefs/shell_conch.glb", "scale": 1.0, "palette": ["#f4d0b0", "#fff0e0", "#e8b890"], "collider": "none" },
+    "starfish": { "kk": "Теңіз жұлдызы", "category": "starfish", "model": "assets/models/reefs/starfish.glb", "scale": 1.0, "palette": ["#ff5a2a", "#ff9a3a", "#3a7aff", "#ff4a7a", "#ffd04a"], "collider": "none" },
+    "seaweed_kelp": { "kk": "Ламинария", "category": "plants", "model": "assets/models/plants/seaweed_kelp.glb", "scale": 1.0, "palette": ["#3faa55", "#7cc04a", "#a8743a", "#2f8f70"], "collider": "soft", "home": "plant" },
+    "seaweed_grass": { "kk": "Теңіз шөбі", "category": "plants", "model": "assets/models/plants/seaweed_grass.glb", "scale": 1.0, "palette": ["#5ac85a", "#8fd04a", "#3aa07a"], "collider": "none", "home": "plant" },
+    "anemone": { "kk": "Актиния", "category": "anemones", "model": "assets/models/corals/anemone.glb", "scale": 1.0, "palette": ["#ff8fc0", "#c8ff8a", "#ffb070", "#b090ff", "#ff6a6a"], "collider": "sphere", "home": "anemone" },
+    "reef_arch": { "kk": "Тас арка", "category": "arches", "model": "assets/models/reefs/reef_arch.glb", "scale": 1.0, "palette": ["#ffffff", "#e8ddd0", "#d0d8e0"], "collider": "arch", "rock": true, "home": "cave", "arch": { "w": 0.42, "h": 0.24, "r": 0.075 } },
+    "reef_cave": { "kk": "Су асты үңгірі", "category": "caves", "model": "assets/models/reefs/reef_cave.glb", "scale": 1.0, "palette": ["#ffffff", "#e8ddd0", "#d0d8e0"], "collider": "cave", "rock": true, "home": "cave", "arch": { "w": 0.36, "h": 0.17, "r": 0.08 } },
+    "stones": { "kk": "Сәндік тастар", "category": "stones", "model": "assets/models/rocks/stones.glb", "scale": 1.0, "palette": ["#ffffff", "#e6dccb", "#9a948c", "#d8e0e8"], "collider": "none" }
+  }
+}

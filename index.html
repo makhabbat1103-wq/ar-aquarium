@@ -1,59 +1,121 @@
 <!doctype html>
 <html lang="kk">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#061729" />
-  <meta name="description" content="AR Aquarium — үш түрлі балықты маркерсіз зерттейтін интерактивті WebAR аквариум." />
-  <title>AR Aquarium — Виртуалды мұхит</title>
-  <link rel="stylesheet" href="css/style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061525">
+<meta name="description" content="AR Aquarium 2.0 — Interactive Ocean Reef: маркерсіз WebAR панорамалық риф-аквариумы, 10 балық түрі, қоректендіру, дизайн, жарық және мұхитты зерттеу.">
+<title>AR Aquarium 2.0 · Interactive Ocean Reef</title>
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/images/hero.jpg" as="image">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script src="js/utils.js"></script>
+<script src="js/storage-manager.js"></script>
+<script src="js/icons.js"></script>
 </head>
-<body class="landing-body">
-  <div class="landing-glow" aria-hidden="true"></div>
-  <header class="site-header">
-    <a href="index.html" class="brand"><span class="brand-icon">◈</span><span>AR <b>AQUARIUM</b></span></a>
-    <span class="course-label">AR / VR ТЕХНОЛОГИЯЛАРЫ</span>
-  </header>
-  <main class="landing-grid">
-    <div class="landing-copy">
-      <span class="eyebrow"><span class="live-dot"></span> ИНТЕРАКТИВТІ WEBAR ЖОБА</span>
-      <h1>Мұхит әлемін<br /><em>жаңа қырынан</em><br />таныңыз.</h1>
-      <p class="intro">Телефон камерасын еденге немесе үстелге бағыттап, виртуалды аквариумды орналастырыңыз. Үш түрлі балықтың 3D әлемін бақылаңыз, қоректендіріңіз және зерттеңіз.</p>
-      <div class="hero-actions">
-        <a class="button-primary" href="ar.html"><span class="button-symbol">◉</span> AR іске қосу <span aria-hidden="true">↗</span></a>
-        <a class="button-secondary" href="demo.html">3D демо <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="feature-bits"><span>◈ 3D модельдер</span><span>◎ 3 балық түрі</span><span>✺ Интерактивті</span></div>
+<body class="landing">
+<header class="site-top">
+  <a class="brand-lg" href="index.html" aria-label="AR Aquarium">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#64D8FF"/><stop offset="1" stop-color="#20D9C5"/></linearGradient></defs><rect x="3" y="7" width="34" height="26" rx="7" fill="none" stroke="url(#lg1)" stroke-width="2.4"/><path d="M9 21c3-4 7-5.5 10-5.5 2.6 0 4.6 2 5.4 5.5-.8 3.5-2.8 5.5-5.4 5.5-3 0-7-1.5-10-5.5z" fill="url(#lg1)"/><path d="M9 21l-2.4-3M9 21l-2.4 3" stroke="#64D8FF" stroke-width="2" stroke-linecap="round"/><circle cx="29" cy="14" r="1.6" fill="#F4FAFF"/><circle cx="32" cy="19" r="1" fill="#F4FAFF" opacity=".7"/></svg>
+    <span><b>AR Aquarium</b><small>Interactive Ocean Reef</small></span>
+  </a>
+  <span class="top-chip">WebAR · 2.0</span>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-media" aria-hidden="true"><img src="assets/images/hero.jpg" alt=""></div>
+  <div class="hero-rays" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="bubbles-css" aria-hidden="true" id="cssBubbles"></div>
+  <div class="hero-copy">
+    <span class="eyebrow">Маркерсіз WebAR · iPhone Safari</span>
+    <h1>AR <em>Aquarium</em></h1>
+    <p class="hero-sub">Interactive Ocean Reef. Панорамалық риф-аквариумды үстелге немесе еденге орналастырып, балықтарды қоректендіріңіз, дизайнын өзгертіңіз және мұхит тұрғындарын зерттеңіз.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="ar.html" data-i="camera">AR іске қосу</a>
+      <a class="btn btn-ghost btn-lg" href="demo.html" data-i="cube">3D режим</a>
+      <a class="btn btn-ghost btn-lg" href="#saved" id="myAquariumBtn" data-i="folder">Менің аквариумым</a>
     </div>
-    <div class="landing-art" aria-label="Аквариумның иллюстрациясы">
-      <div class="sea-orbit orbit-a"></div><div class="sea-orbit orbit-b"></div>
-      <svg class="illustration" viewBox="0 0 600 560" role="img" aria-label="Анимациялық аквариум және үш балық">
-        <defs>
-          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a6d93" stop-opacity=".65"/><stop offset="1" stop-color="#031b37" stop-opacity=".92"/></linearGradient>
-          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#31d4ea" stop-opacity=".20"/><stop offset="1" stop-color="#00192b" stop-opacity=".3"/></linearGradient>
-          <filter id="shadow"><feGaussianBlur stdDeviation="22" /></filter>
-        </defs>
-        <ellipse cx="304" cy="456" rx="210" ry="40" fill="#09a1cd" opacity=".25" filter="url(#shadow)"/>
-        <path d="M100 132 L487 120 L501 409 L117 424 Z" fill="url(#glass)" stroke="#75e7fc" stroke-opacity=".55" stroke-width="3"/>
-        <path d="M100 132 L487 120 L458 149 L131 159 Z" fill="#41b7d6" opacity=".22"/>
-        <path d="M117 424 L501 409 L474 435 L139 446 Z" fill="#285473" stroke="#89ddea" stroke-opacity=".3"/>
-        <path d="M119 389 Q258 360 498 373 L501 409 L117 424 Z" fill="#b3a37e" opacity=".74"/>
-        <path d="M100 132 L487 120 L501 409 L117 424 Z" fill="url(#sea)" />
-        <g stroke-linecap="round" fill="none"><path d="M174 401 Q146 346 167 275 Q192 347 184 401" stroke="#21a78d" stroke-width="9"/><path d="M174 400 Q206 351 216 315" stroke="#57d1ad" stroke-width="7"/><path d="M393 390 Q413 315 400 257" stroke="#20ae9b" stroke-width="9"/><path d="M395 392 Q370 340 356 315" stroke="#6bd3a4" stroke-width="7"/></g>
-        <g opacity=".82" fill="#9cecf6"><circle cx="154" cy="295" r="7" opacity=".42"/><circle cx="170" cy="270" r="4"/><circle cx="415" cy="214" r="5" opacity=".65"/><circle cx="437" cy="180" r="8" opacity=".32"/><circle cx="381" cy="160" r="3"/></g>
-        <g class="fish-a"><path d="M341 229 Q400 195 437 230 Q400 267 341 245 L310 273 L313 207 Z" fill="#ff9a34" stroke="#e96e18" stroke-width="5"/><path d="M359 217 Q376 231 360 251 M391 209 Q410 234 392 253" fill="none" stroke="#fff9ed" stroke-width="13"/><circle cx="428" cy="227" r="5" fill="#10182b"/></g>
-        <g class="fish-b"><path d="M176 273 Q239 231 281 271 Q237 308 176 287 L153 313 L151 250 Z" fill="#1679fa" stroke="#1a58a9" stroke-width="5"/><path d="M151 251 L126 238 L133 279 L125 315 L153 313" fill="#ffd243"/><path d="M202 260 Q241 250 264 272 Q232 268 201 284" fill="none" stroke="#091b58" stroke-width="9"/><circle cx="266" cy="268" r="5" fill="#071933"/></g>
-        <g class="fish-c"><path d="M287 317 Q320 294 343 324 Q320 356 285 333 Z" fill="#e5d6af" stroke="#867a5a" stroke-width="3"/><path d="M295 316 L309 274 L324 314 M297 341 L310 383 L326 343" fill="#dcc697" stroke="#d7be89" stroke-width="3"/><path d="M313 308 L310 346" stroke="#9f8d71" stroke-width="7"/><circle cx="338" cy="324" r="3" fill="#1a2531"/></g>
-        <path d="M104 136 L117 423 M490 124 L500 406" stroke="#ccf6fd" stroke-opacity=".4" stroke-width="7"/>
-      </svg>
-      <div class="art-label"><span class="live-dot"></span> 01 / AQUATIC WORLD <span class="art-pulse">● ● ●</span></div>
-    </div>
-  </main>
-  <section class="how-strip">
-    <div><small>01</small><strong>Бетті таңдаңыз</strong><span>Жарық, өрнегі бар тегіс бетті таңдаңыз.</span></div>
-    <div><small>02</small><strong>Камераны қосыңыз</strong><span>Safari браузерінде рұқсат беріңіз.</span></div>
-    <div><small>03</small><strong>Балықтарды зерттеңіз</strong><span>Оларды қоректендіріп, безендіріңіз.</span></div>
-  </section>
-  <footer class="site-footer"><span>© 2026 AR Aquarium</span><span>Қоржынбай Махаббат · Оқу жобасы</span><a href="ar.html">Маркерсіз AR ↗</a></footer>
+    <div class="saved-box" id="saved" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="f-title">
+  <span class="eyebrow">Мүмкіндіктер</span>
+  <h2 id="f-title">Тірі риф: бақылаңыз, күтіңіз, зерттеңіз</h2>
+  <div class="features">
+    <article class="feature"><span data-i="fish"></span><h3>10 балық түрі</h3><p>Әр балықтың өз мінезі бар: еркін жүзу, үйірмен жүзу, баспанада демалу, қорекке ұмтылу. Аквариумда 15–20 балыққа дейін.</p></article>
+    <article class="feature"><span data-i="food"></span><h3>Қоректендіру</h3><p>5 қорек түрі және 3 порция. Қорек суға шашылып, баяу батады; балықтар оған өз жылдамдығымен жетеді.</p></article>
+    <article class="feature"><span data-i="design"></span><h3>Дизайн</h3><p>6 дайын тақырып, 10 санаттағы декор, 6 топырақ түрі. Декорды қосыңыз, жылжытыңыз, бұрыңыз және өлшемін өзгертіңіз.</p></article>
+    <article class="feature"><span data-i="light"></span><h3>Жарықтандыру</h3><p>10 дайын режим, RGB Ocean, өз түсіңіз, жарықтық және LED қарқыны. Каустика мен жарық сәулелері жарыққа сәйкес өзгереді.</p></article>
+    <article class="feature"><span data-i="explore"></span><h3>Мұхитты зерттеу</h3><p>Әр түрдің 3D моделі және ғылыми дерегі бар карточкасы. Коллекцияны толтырыңыз: «N / 10 түр зерттелді».</p></article>
+    <article class="feature"><span data-i="waves"></span><h3>Мұхитқа саяхат</h3><p>Ocean View: рифті аквариум ішінен иммерсивті 3D режимде көріңіз. VR көзілдірік қажет емес.</p></article>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="h-title">
+  <span class="eyebrow">AR режимі</span>
+  <h2 id="h-title">Аквариумды қалай орналастыру керек</h2>
+  <ol class="how">
+    <li>Сайтты iPhone Safari арқылы HTTPS сілтемесімен ашып, «AR іске қосу» батырмасын басыңыз.</li>
+    <li>Камераға және қозғалыс сенсорларына рұқсат беріңіз.</li>
+    <li>Телефонды баяу жылжытып, жарық түскен текстуралы үстелді немесе еденді көрсетіңіз.</li>
+    <li>Нысана шеңбері пайда болғанда өлшемді таңдап, экранды түртіңіз. Екі саусақпен үлкейтіп-кішірейтуге және бұруға болады.</li>
+  </ol>
+  <p class="fine">Маркер немесе басып шығарылған сурет қажет емес. AR қолжетімсіз болса, 3D режим барлық құрылғыда жұмыс істейді.</p>
+</section>
+
+<section class="section" aria-labelledby="g-title">
+  <span class="eyebrow">Тақырыптар</span>
+  <h2 id="g-title">Алты түрлі риф</h2>
+  <div class="gallery">
+    <figure><img src="assets/images/themes/coral_paradise.jpg" alt="Маржан жұмағы" loading="lazy"><figcaption>Маржан жұмағы</figcaption></figure>
+    <figure><img src="assets/images/themes/deep_blue.jpg" alt="Мұхит тереңдігі" loading="lazy"><figcaption>Мұхит тереңдігі</figcaption></figure>
+    <figure><img src="assets/images/themes/tropical_lagoon.jpg" alt="Тропикалық лагуна" loading="lazy"><figcaption>Тропикалық лагуна</figcaption></figure>
+    <figure><img src="assets/images/themes/neon_reef.jpg" alt="Неонды риф" loading="lazy"><figcaption>Неонды риф</figcaption></figure>
+    <figure><img src="assets/images/themes/underwater_cave.jpg" alt="Суасты үңгірі" loading="lazy"><figcaption>Суасты үңгірі</figcaption></figure>
+    <figure><img src="assets/images/themes/premium_marine.jpg" alt="Премиум аквариум" loading="lazy"><figcaption>Премиум аквариум</figcaption></figure>
+  </div>
+  <div class="btn-row" style="margin-top:18px">
+    <a class="btn btn-ghost" href="explorer.html" data-i="explore">Мұхитты зерттеу</a>
+    <a class="btn btn-ghost" href="ocean.html" data-i="waves">Мұхитқа саяхат</a>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  AR Aquarium 2.0 · AR / VR технологиялары курсы бойынша оқу жобасы · Барлық 3D модельдер мен текстуралар жобаның ішінде процедуралық түрде жасалған · <a href="LICENSES.md">Лицензиялар</a>
+</footer>
+
+<script>
+(function () {
+  var I = Aqua.icons.svg;
+  document.querySelectorAll('[data-i]').forEach(function (el) {
+    el.insertAdjacentHTML('afterbegin', I(el.getAttribute('data-i')));
+  });
+  // decorative CSS bubbles
+  var b = document.getElementById('cssBubbles'), html = '';
+  for (var i = 0; i < 14; i++) {
+    var s = 5 + Math.random() * 10;
+    html += '<i style="left:' + (5 + Math.random() * 90).toFixed(1) + '%;width:' + s.toFixed(0) + 'px;height:' + s.toFixed(0) + 'px;animation-duration:' + (7 + Math.random() * 8).toFixed(1) + 's;animation-delay:-' + (Math.random() * 12).toFixed(1) + 's"></i>';
+  }
+  b.innerHTML = html;
+  // saved aquarium summary
+  var box = document.getElementById('saved');
+  var sum = Aqua.Storage.savedSummary();
+  var themes = { coral_paradise: 'Маржан жұмағы', deep_blue: 'Мұхит тереңдігі', tropical_lagoon: 'Тропикалық лагуна', neon_reef: 'Неонды риф', underwater_cave: 'Суасты үңгірі', premium_marine: 'Премиум аквариум' };
+  if (sum) {
+    box.innerHTML = '<span>Сақталған аквариум: ' + sum.fish + ' балық · ' + Aqua.util.esc(themes[sum.theme] || sum.theme) + ' · ' + Aqua.util.timeAgo(sum.savedAt) + '</span>' +
+      '<a class="btn btn-sm btn-ghost" href="demo.html?load=saved">' + I('cube') + ' 3D-да ашу</a>' +
+      '<a class="btn btn-sm btn-ghost" href="ar.html?load=saved">' + I('camera') + ' AR-да ашу</a>';
+    document.getElementById('myAquariumBtn').setAttribute('href', 'demo.html?load=saved');
+  } else {
+    box.innerHTML = '<span>Сақталған аквариум әзірге жоқ. Аквариумды AR немесе 3D режимде баптап, «Баптаулар» бөлімінде сақтаңыз.</span>';
+    document.getElementById('myAquariumBtn').addEventListener('click', function (e) { e.preventDefault(); box.classList.add('flash'); setTimeout(function () { box.classList.remove('flash'); }, 900); });
+  }
+})();
+</script>
 </body>
 </html>

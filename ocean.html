@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061525">
+<title>AR Aquarium 2.0 · Мұхитқа саяхат</title>
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script src="js/vendor/aframe-v1.3.0.min.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/storage-manager.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/audio-manager.js"></script>
+<script src="js/lighting-manager.js"></script>
+<script src="js/effects-manager.js"></script>
+<script src="js/fish-behavior.js"></script>
+<script src="js/fish-manager.js"></script>
+<script src="js/decoration-manager.js"></script>
+<script src="js/feeding-manager.js"></script>
+<script src="js/explorer-manager.js"></script>
+<script src="js/aquarium-manager.js"></script>
+<script src="js/ui-manager.js"></script>
+<script src="js/app.js"></script>
+</head>
+<body class="experience-body ocean-body" data-mode="ocean">
+<a-scene id="experience" embedded renderer="colorManagement: true; antialias: true; physicallyCorrectLights: false" background="color: #06304a" fog="type: exponential; color: #0a3d5c; density: 0.16" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false" loading-screen="enabled: false">
+  <a-entity id="ocean-rig" ocean-look position="0 2.25 2.05"><a-camera position="0 0 0" fov="70" wasd-controls="enabled: false" look-controls="enabled: false"></a-camera></a-entity>
+  <a-entity id="aquarium-root" reef-aquarium="mode: ocean"></a-entity>
+</a-scene>
+<div id="app-ui"></div>
+<a class="back-btn glass" id="backBtn" href="demo.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span id="backLabel">3D режимге оралу</span></a>
+<script>
+  (function(){var from=new URLSearchParams(location.search).get('from');var b=document.getElementById('backBtn');
+  if(from==='ar'){b.href='ar.html';document.getElementById('backLabel').textContent='AR-ға оралу';}
+  else if(from==='explorer'){b.href='explorer.html';document.getElementById('backLabel').textContent='Зерттеуге оралу';}
+  b.addEventListener('click',function(e){e.preventDefault();if(window.Aqua&&Aqua.app&&Aqua.app.navigate)Aqua.app.navigate(b.getAttribute('href'));else location.href=b.getAttribute('href');});})();
+</script>
+</body>
+</html>

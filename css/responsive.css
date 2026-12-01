@@ -1,0 +1,62 @@
+/* AR Aquarium 2.0 — responsive rules: iPhone portrait first, safe areas, larger screens. */
+@media (max-width: 720px) {
+  .features { grid-template-columns: 1fr; }
+  .how { grid-template-columns: 1fr 1fr; }
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .hero { min-height: 88svh; padding-bottom: 32px; }
+  .hero-cta .btn { flex: 1 1 100%; }
+  .explorer-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .topbar { height: 54px; padding-left: 10px; }
+  .brand small { display: none; }
+  .brand b { font-size: 14px; }
+  .status-pill { font-size: 11px; padding: 6px 10px; max-width: 40vw; }
+  .icon-btn { width: 42px; height: 42px; }
+  .mini-status { top: calc(72px + var(--safe-t)); }
+  .selected-chip { top: auto; bottom: calc(88px + var(--safe-b)); right: 50%; transform: translateX(50%); }
+  body.sheet-open .selected-chip { display: none; }
+  .side-panel { top: 46%; }
+  .side-panel .icon-btn { width: 40px; height: 40px; }
+  .sheet { left: 0; right: 0; bottom: 0; border-radius: 24px 24px 0 0; max-height: 60svh; padding-bottom: calc(80px + var(--safe-b)); }
+  body.sheet-open .side-panel { opacity: 0; pointer-events: none; }
+  .fish-card { grid-template-columns: 84px 1fr; }
+  .fish-thumb { min-height: 76px; }
+  .light-grid { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .light-swatch { width: 38px; height: 38px; }
+  .light-card strong { font-size: 9.5px; }
+  .light-card small { display: none; }
+  .status-grid { grid-template-columns: repeat(2, 1fr); }
+  .size-grid { grid-template-columns: repeat(2, 1fr); }
+  .ground-grid { grid-template-columns: repeat(2, 1fr); }
+  .theme-grid { grid-template-columns: 1fr; }
+  .editor-grid { grid-template-columns: 1fr; justify-items: center; }
+  .editor-tools { width: 100%; }
+  .mini-stats.three { grid-template-columns: 1fr; }
+  .btn-grid { grid-template-columns: 1fr; }
+  .banner { top: calc(118px + var(--safe-t)); }
+  .back-btn { top: calc(72px + var(--safe-t)); }
+  .ocean-body .mini-status { top: calc(124px + var(--safe-t)); }
+}
+@media (max-width: 360px) {
+  .nav-btn span { font-size: 10px; }
+  .status-pill { display: none; }
+}
+@media (min-width: 900px) {
+  .sheet { left: auto; right: calc(76px + var(--safe-r)); width: 440px; max-height: calc(100svh - 190px); bottom: calc(90px + var(--safe-b)); }
+  .bottom-nav { left: 50%; right: auto; width: 520px; transform: translateX(-50%); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .sheet { max-height: 70svh; }
+  .mini-status { display: none; }
+  .bottom-nav { height: 58px; }
+  .nav-btn span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}
+@media (max-width: 760px) {
+  .hero-media::after { background: linear-gradient(180deg, rgba(6,21,37,.5) 0%, rgba(6,21,37,.2) 22%, rgba(6,21,37,.78) 45%, var(--deep) 78%); }
+  .hero-media img { object-position: 50% 0%; height: 60%; }
+  .explorer-top { flex-wrap: wrap; }
+}

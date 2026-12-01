@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061525">
+<title>AR Aquarium 2.0 · Мұхитты зерттеу</title>
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css">
+<!-- A-Frame is used here only as the bundled three.js (r137) + GLTFLoader for the 3D card viewer -->
+<script src="js/vendor/aframe-v1.3.0.min.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/storage-manager.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/explorer-manager.js"></script>
+</head>
+<body class="explorer-page">
+<header class="explorer-top">
+  <a class="btn btn-ghost btn-sm" href="index.html" id="backBtn"></a>
+  <div class="btn-row">
+    <a class="btn btn-ghost btn-sm" href="ocean.html?from=explorer" id="oceanBtn"></a>
+    <a class="btn btn-primary btn-sm" href="demo.html" id="demoBtn"></a>
+  </div>
+</header>
+<main class="explorer-layout">
+  <section aria-labelledby="ex-title">
+    <span class="eyebrow">Ocean Explorer</span>
+    <h1 id="ex-title" style="margin:6px 0 14px;font-size:clamp(26px,4vw,40px);letter-spacing:-.02em">Мұхитты зерттеу</h1>
+    <div id="collection"><p class="muted">Жүктелуде…</p></div>
+    <p class="fine" id="note"></p>
+  </section>
+  <aside class="explorer-panel glass" id="panel" aria-live="polite">
+    <p class="muted" style="margin:8px 4px">Карточканы ашу үшін балықты таңдаңыз. Әр жаңа түр коллекцияға қосылады.</p>
+  </aside>
+</main>
+<script>
+(function () {
+  var I = Aqua.icons.svg, viewer = null, current = null;
+  document.getElementById('backBtn').innerHTML = I('arrow-left') + ' Басты бет';
+  document.getElementById('oceanBtn').innerHTML = I('waves') + ' Мұхитқа саяхат';
+  document.getElementById('demoBtn').innerHTML = I('cube') + ' 3D аквариум';
+  var col = document.getElementById('collection'), panel = document.getElementById('panel');
+
+  function renderCollection() { col.innerHTML = Aqua.Explorer.collectionHTML(); markActive(); }
+  function markActive() { col.querySelectorAll('[data-explore]').forEach(function (b) { b.classList.toggle('active', b.dataset.explore === current); }); }
+  function openCard(id) {
+    current = id;
+    if (viewer) { viewer.dispose(); viewer = null; }
+    Aqua.Explorer.open(id);
+    panel.innerHTML = Aqua.Explorer.cardHTML(id, { actions: false }) +
+      '<div class="btn-row" style="margin-top:12px"><a class="btn btn-primary" href="demo.html?add=' + id + '">' + I('plus') + ' 3D аквариумға қосу</a></div>';
+    var sp = Aqua.data.fish.find(function (s) { return s.id === id; });
+    var c = panel.querySelector('.fish-viewer');
+    try { viewer = new Aqua.FishViewer(c); viewer.show(sp); }
+    catch (e) { console.warn(e); c.parentElement.innerHTML = '<img class="viewer-fallback" src="' + sp.preview + '" alt="">'; }
+    renderCollection();
+    if (window.matchMedia('(max-width: 860px)').matches) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  col.addEventListener('click', function (e) { var b = e.target.closest('[data-explore]'); if (b) openCard(b.dataset.explore); });
+
+  fetch('data/fish.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    Aqua.data = { fish: d.species, fishNote: d.note };
+    document.getElementById('note').textContent = d.note || '';
+    renderCollection();
+    var q = new URLSearchParams(location.search).get('id');
+    if (q && d.species.some(function (s) { return s.id === q; })) openCard(q);
+  }).catch(function (e) {
+    col.innerHTML = '<p class="note-warn">' + I('warning') + ' Деректер жүктелмеді. Сайтты жергілікті сервер арқылы ашыңыз (README қараңыз).</p>';
+    console.error(e);
+  });
+})();
+</script>
+</body>
+</html>

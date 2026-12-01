@@ -1,0 +1,55 @@
+{
+  "portions": [
+    { "id": "small", "kk": "Аз", "factor": 0.55, "cooldown": 3 },
+    { "id": "medium", "kk": "Орташа", "factor": 1.0, "cooldown": 5 },
+    { "id": "large", "kk": "Көп", "factor": 1.6, "cooldown": 8 }
+  ],
+  "maxParticles": 150,
+  "types": [
+    {
+      "id": "flakes",
+      "kk": "Үлпек жем",
+      "ru": "Хлопья",
+      "desc": "Жеңіл жұқа бөлшектер. Бетінде біраз қалқып, баяу шөгеді.",
+      "image": "assets/images/food/flakes.svg",
+      "colors": ["#e8a24a", "#d9532f", "#f2d06b", "#7cae4a"],
+      "count": 22, "sink": 0.011, "drift": 0.012, "size": 0.0065, "shape": "flake", "spread": 0.07
+    },
+    {
+      "id": "pellets",
+      "kk": "Түйіршікті жем",
+      "ru": "Гранулы",
+      "desc": "Ұсақ дөңгелек түйіршіктер. Суға тез батады.",
+      "image": "assets/images/food/pellets.svg",
+      "colors": ["#a5562b", "#c06a33", "#8a4524"],
+      "count": 16, "sink": 0.04, "drift": 0.004, "size": 0.0042, "shape": "pellet", "spread": 0.05
+    },
+    {
+      "id": "artemia",
+      "kk": "Артемия",
+      "ru": "Артемия",
+      "desc": "Табиғи қорекке ұқсас ұсақ қызғылт шаянтәрізділер. Суда ирелеңдеп қозғалады.",
+      "image": "assets/images/food/artemia.svg",
+      "colors": ["#ff7a5c", "#f2694e", "#ff9a7a"],
+      "count": 26, "sink": 0.007, "drift": 0.02, "size": 0.0045, "shape": "shrimp", "spread": 0.09
+    },
+    {
+      "id": "algae",
+      "kk": "Теңіз балдырлары",
+      "ru": "Морские водоросли",
+      "desc": "Шағын жасыл балдыр жапырақтары. Хирургтер мен періште балықтар жақсы көреді.",
+      "image": "assets/images/food/algae.svg",
+      "colors": ["#3e9a4a", "#2f7f3d", "#5bb85a"],
+      "count": 12, "sink": 0.016, "drift": 0.008, "size": 0.011, "shape": "leaf", "spread": 0.06
+    },
+    {
+      "id": "plankton",
+      "kk": "Планктон",
+      "ru": "Планктон",
+      "desc": "Ұсақ бөлшектер бұлты. Суда біртіндеп таралып, хромис пен кардиналдарды тартады.",
+      "image": "assets/images/food/plankton.svg",
+      "colors": ["#d7f3ff", "#ffe9b0", "#c8ffe8"],
+      "count": 60, "sink": 0.003, "drift": 0.03, "size": 0.0022, "shape": "cloud", "spread": 0.04
+    }
+  ]
+}

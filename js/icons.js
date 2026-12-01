@@ -1,0 +1,77 @@
+/* Ocean Glass UI icon set: original 24×24 stroke SVG icons (no emoji, no external icon font). */
+(function () {
+  'use strict';
+  const Aqua = window.Aqua = window.Aqua || {};
+  const P = {
+    fish: '<path d="M3 12c3-4.5 7.5-6 11-6 3 0 5.5 2.5 6.5 6-1 3.5-3.5 6-6.5 6-3.5 0-8-1.5-11-6z"/><path d="M3 12l-1.5-3.5M3 12l-1.5 3.5"/><circle cx="16" cy="10.5" r="1"/>',
+    food: '<path d="M5 11h14l-1.5 8a2 2 0 0 1-2 1.6h-7a2 2 0 0 1-2-1.6z"/><path d="M8 8c0-2 1.5-3 4-3s4 1 4 3"/><circle cx="9" cy="3.5" r=".6"/><circle cx="13" cy="2.8" r=".6"/><circle cx="15.5" cy="4.2" r=".6"/>',
+    design: '<path d="M4 20c1.5-5 3.5-8 8-10"/><path d="M12 10c0-3 1.5-5.5 4.5-6.5.3 3.5-1 6-4.5 6.5z"/><path d="M12 13c3.5 0 5.5 1.5 6.5 4-3 .8-5.5-.3-6.5-4z"/><path d="M8.5 14c-2.5-.5-4-2-4.5-4.5 2.5 0 4 1.5 4.5 4.5z"/>',
+    light: '<circle cx="12" cy="11" r="4"/><path d="M12 2.5v2M12 17.5V20M4.5 11h-2M21.5 11h-2M6.4 5.4 5 4M19 4l-1.4 1.4"/><path d="M9.5 21h5"/>',
+    explore: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/><path d="M7.5 10.5c1.2-1.8 2.4-2.6 3.8-2.6 1.4 0 2.2.9 2.7 2.6-.5 1.7-1.3 2.6-2.7 2.6-1.4 0-2.6-.8-3.8-2.6z"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M4.2 7.5l2 1.2M17.8 15.3l2 1.2M4.2 16.5l2-1.2M17.8 8.7l2-1.2"/><circle cx="12" cy="12" r="7"/>',
+    eye: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    'eye-off': '<path d="M3 3l18 18"/><path d="M10.6 5.6c.5-.1.9-.1 1.4-.1 6.4 0 10 6.5 10 6.5a17 17 0 0 1-3 3.8M6.5 6.6C3.7 8.4 2 12 2 12s3.6 6.5 10 6.5c1.9 0 3.5-.6 4.9-1.4"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    minus: '<path d="M5 12h14"/>',
+    trash: '<path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 12.5A1.5 1.5 0 0 0 8.5 21h7a1.5 1.5 0 0 0 1.5-1.5L18 7"/><path d="M9 7V4.5h6V7"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.2"/>',
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    rotate: '<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/>',
+    'rotate-l': '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>',
+    'zoom-in': '<circle cx="11" cy="11" r="7"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/>',
+    'zoom-out': '<circle cx="11" cy="11" r="7"/><path d="M16 16l4.5 4.5M8 11h6"/>',
+    place: '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="7.5"/>',
+    save: '<path d="M5 3h11l3 3v13.5A1.5 1.5 0 0 1 17.5 21h-11A1.5 1.5 0 0 1 5 19.5z"/><path d="M8 3v5h7V3M8 21v-6h8v6"/>',
+    folder: '<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/>',
+    new: '<path d="M6 3h8l4 4v12.5a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 19.5V4.5A1.5 1.5 0 0 1 6.5 3z"/><path d="M12 10v6M9 13h6"/>',
+    reset: '<path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4.5h4.5"/><path d="M12 8.5V12l2.5 2"/>',
+    sound: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+    mute: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.6 5.7 3.6 9s-1.1 6.3-3.6 9c-2.5-2.7-3.6-5.7-3.6-9S9.5 5.7 12 3z"/>',
+    ruler: '<path d="M3.5 15.5L15.5 3.5l5 5-12 12z"/><path d="M7 12l2 2M10 9l2 2M13 6l2 2"/>',
+    palette: '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.4-1.3-1.8-1.3-3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+    spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
+    coral: '<path d="M12 21v-6M12 15l-4-4V7M12 15l4-5V6M8 11l-3-2.5V5M16 10l3-2V4.5M12 12V8.5"/>',
+    reef: '<path d="M2.5 19c2-4 4-6 7-6 2 0 3 1.5 5 1.5 2.5 0 4-2.5 7-2.5"/><path d="M7 13V9.5M7 9.5L5 7.5M7 9.5l2-2.5M16 12.5V8M16 8l-2-2M16 8l2.5-1.5"/>',
+    rock: '<path d="M3 19l2.5-7 4-4.5 5 1.5 3.5 4 3 6z"/><path d="M9.5 7.5L11 13l-5.5-1M11 13l7.5.5"/>',
+    shell: '<path d="M12 20c-5 0-8.5-3.5-8.5-8.5C3.5 7 7 4 12 4s8.5 3 8.5 7.5c0 5-3.5 8.5-8.5 8.5z"/><path d="M12 20V4M12 20L7 6M12 20l5-14M12 20L4.5 9.5M12 20l7.5-10.5"/>',
+    star: '<path d="M12 3l2.4 6 6.4.4-4.9 4.1 1.6 6.3L12 16.4 6.5 19.8l1.6-6.3L3.2 9.4l6.4-.4z"/>',
+    plant: '<path d="M12 21c0-5-2-9-6-13M12 21c0-6 2-10 6-14M12 21c0-4-.5-7-1.5-9"/>',
+    anemone: '<path d="M6 21h12M8 21c0-3 1.5-5 4-5s4 2 4 5"/><path d="M12 16V7M9.5 16.5L6 9M14.5 16.5L18 9M8 17L3.5 13M16 17l4.5-4"/>',
+    arch: '<path d="M3 20V12a9 8 0 0 1 18 0v8"/><path d="M7.5 20v-7a4.5 4 0 0 1 9 0v7"/>',
+    cave: '<path d="M2.5 20C3 11 7 5 12 5s9 6 9.5 15z"/><path d="M8.5 20c0-4 1.5-7 3.5-7s3.5 3 3.5 7"/>',
+    stones: '<ellipse cx="8" cy="16" rx="5" ry="3.2"/><ellipse cx="16.5" cy="17" rx="4" ry="2.6"/><ellipse cx="13" cy="10.5" rx="3.5" ry="2.4"/>',
+    'arrow-up': '<path d="M12 19V5M6 11l6-6 6 6"/>',
+    'arrow-down': '<path d="M12 5v14M6 13l6 6 6-6"/>',
+    'arrow-left': '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    'arrow-right': '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    chevron: '<path d="M6 9l6 6 6-6"/>',
+    camera: '<path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.5-2.5h7L17 7h2.5A1.5 1.5 0 0 1 21 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><circle cx="12" cy="13" r="3.8"/>',
+    cube: '<path d="M12 2.8l8 4.5v9.4l-8 4.5-8-4.5V7.3z"/><path d="M4 7.3l8 4.5 8-4.5M12 11.8v9.4"/>',
+    waves: '<path d="M2.5 8c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 3-1.5"/><path d="M2.5 13c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 3-1.5"/><path d="M2.5 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 3-1.5"/>',
+    tap: '<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a5.5 5.5 0 0 1-4.6-2.5L4 15a1.5 1.5 0 0 1 2.4-1.8L9 15.5"/>',
+    bubbles: '<circle cx="8" cy="15" r="4"/><circle cx="16" cy="8" r="3"/><circle cx="17.5" cy="16.5" r="1.8"/><circle cx="10" cy="5" r="1.4"/>',
+    layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    scale: '<path d="M4 20l7-7M4 20v-5M4 20h5"/><path d="M20 4l-7 7M20 4v5M20 4h-5"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+    moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+    follow: '<circle cx="12" cy="12" r="2.5"/><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/>',
+    home: '<path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/>',
+    warning: '<path d="M12 3.5L2.5 20h19z"/><path d="M12 10v4.5M12 17v.3"/>',
+    grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+    sliders: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+    gauge: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/>',
+    drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+    heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    hand: '<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11.5V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7c-2.5 0-4.2-1.2-5.5-3.2L2.8 15a1.5 1.5 0 0 1 2.5-1.6L8 16"/>'
+  };
+  Aqua.icons = {
+    svg(name, cls) {
+      const body = P[name] || P.info;
+      return '<svg class="ico ' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+    },
+    has: name => !!P[name]
+  };
+})();
